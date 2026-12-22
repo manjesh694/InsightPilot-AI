@@ -17,12 +17,12 @@ from src.sql_guardrail import execute_guarded_sql, validate_readonly_sql
 from src.stats_engine import compute_funnel_stages, compute_two_proportion_z_test
 
 _UNSAFE_PROMPT_PATTERNS: tuple[str, ...] = (
-    r"\bDROP\b",
-    r"\bDELETE\b",
-    r"\bTRUNCATE\b",
-    r"\bINSERT\b",
-    r"\bUPDATE\b",
-    r"\bALTER\b",
+    r"\bDROP\s+(?:TABLE|DATABASE|VIEW|INDEX)\b",
+    r"\bDELETE\s+FROM\b",
+    r"\bTRUNCATE\s+(?:TABLE\s+)?\w+\b",
+    r"\bINSERT\s+INTO\b",
+    r"\bUPDATE\s+\w+\s+SET\b",
+    r"\bALTER\s+TABLE\b",
 )
 
 INTENT_SQL_TEMPLATES: dict[str, tuple[str, str]] = {

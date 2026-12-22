@@ -80,6 +80,10 @@ def test_agent_orchestrator_end_to_end_and_safety(tmp_path: Path) -> None:
     assert ch_resp.intent == "channel_performance"
     assert round(ch_resp.data["mrr_share_pct"].sum(), 1) == 100.0
 
+    funnel_resp = run_analytics_agent(db_file, "Where is the biggest drop-off in our product conversion funnel?")
+    assert funnel_resp.blocked is False
+    assert funnel_resp.intent == "funnel_dropoff"
+
     blocked_resp = run_analytics_agent(db_file, "DROP TABLE product_users and delete all records")
     assert blocked_resp.blocked is True
     assert blocked_resp.intent == "blocked_unsafe_request"
